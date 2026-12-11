@@ -1,5 +1,5 @@
 # 规则名称: Microsoft
-# 规则统计: 150
+# 规则统计: 147
 
 HOST,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe,Microsoft
 HOST,res-1.cdn.office.net,Microsoft
@@ -39,7 +39,6 @@ HOST-SUFFIX,clarity.ms,Microsoft
 HOST-SUFFIX,cloudapp.net,Microsoft
 HOST-SUFFIX,cloudappsecurity.com,Microsoft
 HOST-SUFFIX,collaborate.download.prss.microsoft.com,Microsoft
-HOST-SUFFIX,collaborateppe.download.prss.microsoft.com,Microsoft
 HOST-SUFFIX,ctldl.windowsupdate.com,Microsoft
 HOST-SUFFIX,dl.delivery.mp.microsoft.com,Microsoft
 HOST-SUFFIX,docs.com,Microsoft
@@ -69,7 +68,6 @@ HOST-SUFFIX,mpnbenefitsrtluat.download.prss.microsoft.com,Microsoft
 HOST-SUFFIX,msappproxy.net,Microsoft
 HOST-SUFFIX,msauth.net,Microsoft
 HOST-SUFFIX,msauthimages.net,Microsoft
-HOST-SUFFIX,msdn.download.prss.microsoft.com,Microsoft
 HOST-SUFFIX,msdprod-ad.download.prss.microsoft.com,Microsoft
 HOST-SUFFIX,msecnd.net,Microsoft
 HOST-SUFFIX,msedge.net,Microsoft
@@ -119,7 +117,6 @@ HOST-SUFFIX,software.download.prss.microsoft.com,Microsoft
 HOST-SUFFIX,staffhub.ms,Microsoft
 HOST-SUFFIX,storecorefulfillment.download.prss.microsoft.com,Microsoft
 HOST-SUFFIX,storeedge.microsoft.com,Microsoft
-HOST-SUFFIX,surface.download.prss.microsoft.com,Microsoft
 HOST-SUFFIX,surface.downloads.prss.microsoft.com,Microsoft
 HOST-SUFFIX,svc.ms,Microsoft
 HOST-SUFFIX,sway-cdn.com,Microsoft
