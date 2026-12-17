@@ -1,7 +1,6 @@
 # 规则名称: Telegram
-# 规则统计: 29
+# 规则统计: 27
 
-HOST,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe,Telegram
 HOST-SUFFIX,cdn-telegram.org,Telegram
 HOST-SUFFIX,graph.org,Telegram
 HOST-SUFFIX,legra.ph,Telegram
@@ -26,7 +25,6 @@ IP-CIDR,91.108.56.0/22,Telegram
 IP-CIDR,91.108.8.0/21,Telegram
 IP-CIDR,95.161.64.0/20,Telegram
 IP6-CIDR,2001:67c:4e8::/48,Telegram
-IP6-CIDR,2001:b28:f23c::/48,Telegram
-IP6-CIDR,2001:b28:f23d::/48,Telegram
+IP6-CIDR,2001:b28:f23c::/47,Telegram
 IP6-CIDR,2001:b28:f23f::/48,Telegram
 IP6-CIDR,2a0a:f280::/32,Telegram
