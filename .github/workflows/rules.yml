@@ -235,6 +235,8 @@ jobs:
 
     - name: Surge
       run: |
+        # Apple 更新目录由 Surge 本地 OS.list 控制，避免远程规则预匹配拦截
+        sed -i -E '/^[[:space:]]*DOMAIN,[[:space:]]*(gdmf|mesu)[.]apple[.]com[[:space:]]*$/Id' Tool-repo/Surge/Rules/reject_domain.list
         for file in Tool-repo/Surge/Rules/*.list; do
           if [ -f "$file" ]; then
             file_names=$(basename "$file" .list)
