@@ -1,0 +1,59 @@
+name: Tailscale DERP
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tailscale-derp.yml']
+  schedule:
+    - cron: '23 3,15 * * *'
+permissions:
+  contents: write
+concurrency: tailscale-derp
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build Surge address list from Tailscale
+        run: |
+          curl --proto '=https' -fsS --retry 3 --max-time 30 https://controlplane.tailscale.com/derpmap/default -o "$RUNNER_TEMP/derp.json"
+          python3 - "$RUNNER_TEMP/derp.json" <<'PY'
+          import ipaddress, json, sys
+          from pathlib import Path
+
+          regions = json.loads(Path(sys.argv[1]).read_text())['Regions']
+          addresses = set()
+          for region in regions.values():
+              for node in region['Nodes']:
+                  if node.get('STUNPort', 0) not in (0, 3478):
+                      continue
+                  for version in (4, 6):
+                      value = node.get(f'IPv{version}')
+                      if not value or value == 'none':
+                          continue
+                      addr = ipaddress.ip_address(value)
+                      if addr.version != version or not addr.is_global or addr.is_multicast or '%' in value:
+                          raise ValueError('Invalid public DERP address')
+                      addresses.add(addr)
+          path = Path('rules/TailscaleDERP.list')
+          if not all(any(a.version == v for a in addresses) for v in (4, 6)):
+              raise ValueError('Incomplete DERP map')
+          if path.exists() and len(addresses) < 0.75 * path.read_text().count('IP-CIDR'):
+              raise ValueError('Unexpected drop in address count')
+          lines = ['# Tailscale DERP - STUN 3478', f'# 规则统计: {len(addresses)}']
+          for addr in sorted(addresses, key=lambda a: (a.version, int(a))):
+              kind = 'IP-CIDR' if addr.version == 4 else 'IP-CIDR6'
+              lines.append(f'{kind},{addr}/{addr.max_prefixlen},no-resolve')
+          path.parent.mkdir(exist_ok=True)
+          path.write_text('\n'.join(lines) + '\n')
+          PY
+      - name: Publish only changed addresses
+        run: |
+          git add -- rules/TailscaleDERP.list
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh Tailscale DERP addresses'
+            git push origin HEAD:main
+          fi
