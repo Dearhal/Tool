@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Build Surge address list from Tailscale
         run: |
           curl --proto '=https' -fsS --retry 3 --max-time 30 https://controlplane.tailscale.com/derpmap/default -o "$RUNNER_TEMP/derp.json"
