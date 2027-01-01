@@ -1,5 +1,5 @@
 # 规则名称: Apple
-# 规则统计: 190
+# 规则统计: 194
 
 HOST,api.smoot.apple.cn,Apple
 HOST,appleintelligencefeedback.care.apple.com,Apple
@@ -191,3 +191,7 @@ HOST-SUFFIX,www.apple.com,Apple
 HOST-SUFFIX,www.apple.com.edgekey.net.globalredir.akadns.net,Apple
 HOST-SUFFIX,xp.apple.com,Apple
 IP-CIDR,17.0.0.0/8,Apple
+IP6-CIDR,2403:300:a42::/48,Apple
+IP6-CIDR,2403:300:a51::/48,Apple
+IP6-CIDR,2620:149:a44::/48,Apple
+IP6-CIDR,2a01:b740:a42::/48,Apple

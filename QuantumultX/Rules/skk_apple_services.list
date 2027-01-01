@@ -1,5 +1,5 @@
 # 规则名称: skk_apple_services
-# 规则统计: 17
+# 规则统计: 21
 
 HOST-SUFFIX,aaplimg.com,skk_apple_services
 HOST-SUFFIX,apple-cloudkit.com,skk_apple_services
@@ -18,3 +18,7 @@ HOST-SUFFIX,me.com,skk_apple_services
 HOST-SUFFIX,organicfruitapps.com,skk_apple_services
 HOST-SUFFIX,push-apple.com.akadns.net,skk_apple_services
 IP-CIDR,17.0.0.0/8,skk_apple_services
+IP6-CIDR,2403:300:a42::/48,skk_apple_services
+IP6-CIDR,2403:300:a51::/48,skk_apple_services
+IP6-CIDR,2620:149:a44::/48,skk_apple_services
+IP6-CIDR,2a01:b740:a42::/48,skk_apple_services
